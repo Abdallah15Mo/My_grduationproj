@@ -1,3 +1,5 @@
+import os
+
 """
 Django settings for ecommerce_backend project.
 
@@ -25,8 +27,7 @@ SECRET_KEY = "django-insecure-sgjm3_16i9-^4mlwhem!slpp%h6lqs#e7#z31vlf0$gg!1bz=n
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = [".onrender.com"]
 
 # Application definition
 
@@ -83,6 +84,9 @@ DATABASES = {
     }
 }
 
+import dj_database_url
+
+DATABASES = {"default": dj_database_url.config(default=os.environ.get("DATABASE_URL"))}
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
@@ -124,3 +128,5 @@ STATIC_URL = "static/"
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+STATIC_URL = "/static/"
+STATIC_ROOT = os.path.join(BASE_DIR, "staticfiles")
